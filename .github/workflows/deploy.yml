@@ -74,7 +74,7 @@ jobs:
                         --data "$PAYLOAD") || {
             printf '%s\n' "$RESPONSE"
             exit 1
-          })
+          }
 
           DEPLOY_ID=$(printf '%s' "$RESPONSE" |
             jq -er '.id | select(type == "string" and length > 0)')
