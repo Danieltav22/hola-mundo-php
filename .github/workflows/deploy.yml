@@ -71,7 +71,10 @@ jobs:
             --url "$API/deploys" \
             --header "Authorization: Bearer $RENDER_API_KEY" \
             --header "Content-Type: application/json" \
-            --data "$PAYLOAD")
+                        --data "$PAYLOAD") || {
+            printf '%s\n' "$RESPONSE"
+            exit 1
+          })
 
           DEPLOY_ID=$(printf '%s' "$RESPONSE" |
             jq -er '.id | select(type == "string" and length > 0)')
