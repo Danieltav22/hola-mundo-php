@@ -1,0 +1,14 @@
+{
+  "name": "danieltav22/hola-mundo-php",
+  "description": "Aplicacion Hola mundo con pruebas y CI/CD",
+  "type": "project",
+  "require": {
+    "php": "^8.4"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5"
+  },
+  "scripts": {
+    "test": "phpunit --bootstrap vendor/autoload.php tests"
+  }
+}
